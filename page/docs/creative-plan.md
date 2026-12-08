@@ -121,8 +121,37 @@ red full stop on headings blinks on the beat.
    side flip, booking chips, guestlist stamp, footer chant.
 4. **Polish** — detail pages, route transitions, mobile tuning, a11y + perf pass.
 
-## Decisions needed
-- BPM: 122 default — does PamPam have a signature tempo?
-- Genre ticker words — which genres does he actually play?
-- Intro: once per session (default) or every visit?
-- Sound: only from the player (default) or also small UI sounds behind a toggle?
+## Decisions (29 Nov 2026)
+- **BPM: 122** for now (he plays mostly Amapiano and Afro-house). Update the
+  single constant in `src/motion/beat.ts` once his signature tempo is known.
+- **Genres:** Afrobeats, Amapiano, Afro-house, Street-pop — placeholder list in
+  `src/content/site.ts`, to be confirmed.
+- **Intro:** once per browser session.
+- **Sound:** music only, never autoplayed, and no UI sound effects (on a DJ
+  site the mix is the sound; clicks over a playing set are clutter). Phase 3
+  adds a floating "now playing" bar so the mix keeps going while browsing.
+
+## Status
+- Phase 1 (foundation) — done: gsap, @gsap/react, motion installed; beat
+  tokens; Reveal; MotionConfig reduced-motion; content file; offset buttons;
+  beat-timed grain and heading full stops.
+- Phase 2 (signature) — done: needle-drop opening, scroll-velocity genre
+  ticker, DJ's Corner scratch + audio-reactive EQ ring and label glow.
+- Phase 3 (sections) — done: tracklist nav (A1–B3) with sliding active-track
+  marker + waveform hover underline; split-flap "TBA" date on a tearing ticket
+  stub; film-frame contact sheet with grease-pencil hover and a shared-element
+  lightbox; Side A → Side B record flip; marker-sweep phrases and an ink-to-colour
+  photo in About; event-type chips + animated booking slip; "Get on the
+  guestlist" with an ON THE LIST stamp; footer chant; floating "now playing"
+  bar (audio moved into the root layout, so the mix keeps playing across pages).
+- Phase 4 (polish) — done: crossfader page transitions (React ViewTransition,
+  `nav-forward` / `nav-back`), reveals + sticker-lift artwork on detail pages,
+  crate-slide press downloads, mobile + reduced-motion rules for everything.
+- Page transitions (replaced the crossfader wipe): detail pages grow out of
+  the exact button pressed and shrink back into it on close (Back button, links
+  home, or browser back); home sinks/dims behind. `components/transitions/page-morph.ts`.
+- Deviations from the plan: the gallery strip uses native horizontal scrolling
+  (better for touch and keyboard) instead of Motion drag; the turntable is not
+  pinned (sticky) — the scratch works as the section scrolls past.
+- Next: real photos for the contact sheet, the real mix + full-set link, the
+  confirmed BPM/genres, then Sanity.

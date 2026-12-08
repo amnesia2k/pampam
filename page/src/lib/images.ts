@@ -5,3 +5,8 @@ import logo from "../../public/assets/elp-no-bg.png";
 import logoOnBlack from "../../public/assets/elp-logo.png";
 
 export { pampamLive, logo, logoOnBlack };
+
+/** Gallery photo files, keyed by the ids in src/content/site.ts. */
+export const galleryImages: Record<string, typeof pampamLive> = {
+  "booth-1": pampamLive,
+};

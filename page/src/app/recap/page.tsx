@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BackButton } from "@/components/back-button";
 import { Brand } from "@/components/brand";
+import { PageTransition } from "@/components/page-transition";
+import { SiteFooter } from "@/components/site-footer";
 import { pampamLive } from "@/lib/images";
+import { Reveal } from "@/motion/reveal";
 
 export const metadata: Metadata = {
   title: "From the Booth | DJ PamPam",
@@ -11,10 +15,13 @@ export const metadata: Metadata = {
 
 export default function RecapPage() {
   return (
-    <>
+    <PageTransition path="/recap">
       <header className="header">
         <div className="wrap detail-nav">
-          <Brand />
+          <div className="detail-nav-start">
+            <BackButton />
+            <Brand />
+          </div>
           <nav aria-label="Main navigation">
             <Link href="/#shows">Shows</Link>
             <Link href="/#booking">Book PamPam</Link>
@@ -24,7 +31,7 @@ export default function RecapPage() {
       <main id="main">
         <section className="section detail-show" aria-labelledby="recap-title">
           <div className="wrap detail-grid">
-            <div className="detail-copy">
+            <Reveal className="detail-copy">
               <p className="eyebrow section-kicker">
                 <span className="disc-mark" aria-hidden="true"></span> Show recap
               </p>
@@ -42,8 +49,8 @@ export default function RecapPage() {
                   DJ’s Corner
                 </Link>
               </div>
-            </div>
-            <figure className="recap-print">
+            </Reveal>
+            <Reveal as="figure" className="recap-print" variant="stamp" delay={0.15}>
               <Image
                 src={pampamLive}
                 alt="DJ PamPam reaching over the decks during a live set"
@@ -54,19 +61,11 @@ export default function RecapPage() {
               <figcaption>
                 <span className="disc-mark" aria-hidden="true"></span> PamPam at the decks
               </figcaption>
-            </figure>
+            </Reveal>
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Brand />
-          <p>
-            DJ PamPam <span className="disc-mark" aria-hidden="true"></span> Lagos,
-            Nigeria
-          </p>
-        </div>
-      </footer>
-    </>
+      <SiteFooter />
+    </PageTransition>
   );
 }

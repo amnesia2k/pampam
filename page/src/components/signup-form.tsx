@@ -1,16 +1,17 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";
 
-// Mailing list preview (was site.js: signup). Nothing is submitted yet.
+// Guestlist (mailing list) preview (was site.js: signup). Nothing is submitted yet.
 export function SignupForm() {
   const [message, setMessage] = useState("");
+  const [stamped, setStamped] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage(
-      "The mailing list is still in preview. No email address was submitted.",
-    );
+    setMessage("The mailing list is still in preview. No email address was submitted.");
+    setStamped(true);
   }
 
   return (
@@ -34,6 +35,21 @@ export function SignupForm() {
       <p id="signup-message" role="status">
         {message}
       </p>
+      {/* Rubber stamp slammed onto the form (decorative; the status text is the real message). */}
+      <AnimatePresence>
+        {stamped ? (
+          <motion.div
+            className="guestlist-stamp"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 2.6, rotate: -26 }}
+            animate={{ opacity: 1, scale: 1, rotate: -9 }}
+            transition={{ type: "spring", stiffness: 520, damping: 17 }}
+          >
+            On the list
+            <small>Preview — not sent yet</small>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </form>
   );
 }

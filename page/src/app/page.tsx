@@ -1,16 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookingForm } from "@/components/booking-form";
-import { Brand } from "@/components/brand";
-import { GalleryPhoto } from "@/components/gallery-photo";
+import { GallerySheet } from "@/components/gallery-sheet";
+import { GenreTicker } from "@/components/genre-ticker";
+import { InkPhoto } from "@/components/ink-photo";
+import { Marker } from "@/components/marker";
 import { MixPlayer } from "@/components/mix-player";
+import { PageTransition } from "@/components/page-transition";
+import { SideFlip } from "@/components/side-flip";
 import { SignupForm } from "@/components/signup-form";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SplitFlap } from "@/components/split-flap";
+import { featuredMix, gallery, genres, nextShow, socials, trackCode } from "@/content/site";
 import { logo, pampamLive } from "@/lib/images";
+import { Reveal } from "@/motion/reveal";
+
+/** Section kicker with its tracklist code, e.g. "A1 · Shows & tickets". */
+function Kicker({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <p className="eyebrow section-kicker">
+      <span className="track-code">{trackCode(id)}</span>
+      {children}
+    </p>
+  );
+}
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <SiteHeader />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
@@ -56,6 +74,8 @@ export default function Home() {
           </div>
         </section>
 
+        <GenreTicker items={genres} />
+
         <div className="quick-links">
           <div className="wrap quick-inner">
             <a href="#shows">
@@ -72,18 +92,20 @@ export default function Home() {
 
         <section className="section shows" id="shows" aria-labelledby="shows-title">
           <div className="wrap shows-layout">
-            <div>
-              <p className="eyebrow section-kicker">Shows &amp; tickets</p>
+            <Reveal>
+              <Kicker id="shows">Shows &amp; tickets</Kicker>
               <h2 id="shows-title">
                 Catch me
                 <br /> live<span>.</span>
               </h2>
-            </div>
-            <div className="ticket-stack">
+            </Reveal>
+            <Reveal className="ticket-stack" variant="stamp" delay={0.1}>
               <div className="ticket">
                 <div className="ticket-copy">
                   <p className="eyebrow">Upcoming dates</p>
-                  <h3>Next date TBA</h3>
+                  <h3>
+                    Next date <SplitFlap text={nextShow.date ?? "TBA"} />
+                  </h3>
                   <p>Get the next show announcement in your inbox.</p>
                 </div>
                 <div className="ticket-action">
@@ -92,17 +114,20 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-              <Link className="button button-outline ticket-preview" href="/show">
+              <Link
+                className="button button-outline ticket-preview"
+                href="/show"
+              >
                 Preview a show &amp; tickets
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="section gallery" id="gallery" aria-labelledby="gallery-title">
           <div className="wrap gallery-layout">
-            <div className="gallery-copy">
-              <p className="eyebrow section-kicker">Show gallery</p>
+            <Reveal className="gallery-copy">
+              <Kicker id="gallery">Show gallery</Kicker>
               <h2 id="gallery-title">
                 From
                 <br /> the booth<span>.</span>
@@ -111,16 +136,16 @@ export default function Home() {
               <Link className="button button-outline" href="/recap">
                 Open the show recap
               </Link>
-            </div>
-            <GalleryPhoto />
+            </Reveal>
+            <GallerySheet photos={gallery} />
           </div>
         </section>
 
         <section className="section mixes" id="mixes" aria-labelledby="mixes-title">
           <div className="wrap mixes-layout">
             <MixPlayer />
-            <div className="mix-copy">
-              <p className="eyebrow section-kicker">DJ’s Corner</p>
+            <Reveal className="mix-copy">
+              <Kicker id="mixes">DJ’s Corner</Kicker>
               <h2 id="mixes-title">
                 On
                 <br /> rotation<span>.</span>
@@ -132,50 +157,55 @@ export default function Home() {
                 Tap the record to hear an original test beat. PamPam’s first recorded
                 snippet is coming soon.
               </p>
-              <a className="button button-outline" id="mix-full" hidden>
-                Listen to the full set
-              </a>
-              <a
-                className="button button-outline"
-                href="https://www.tiktok.com/@everybodylovespampam"
-              >
-                Find PamPam on TikTok
-              </a>
-            </div>
+              <p className="mix-hint">Paused? Scroll to scratch the record.</p>
+              {featuredMix.fullMixUrl ? (
+                <a className="button button-outline" id="mix-full" href={featuredMix.fullMixUrl}>
+                  Listen to the full set
+                </a>
+              ) : null}
+              {socials.map((social) => (
+                <a className="button button-outline" href={social.href} key={social.label}>
+                  Find PamPam on {social.label}
+                </a>
+              ))}
+            </Reveal>
           </div>
         </section>
 
+        <SideFlip />
+
         <section className="section behind" id="about" aria-labelledby="about-title">
           <div className="wrap behind-layout">
-            <div className="behind-photo">
+            <InkPhoto className="behind-photo">
               <Image
                 src={pampamLive}
                 alt="Portrait of DJ PamPam at the booth"
                 sizes="(max-width: 1000px) 100vw, 50vw"
               />
-            </div>
-            <div>
-              <p className="eyebrow section-kicker">About DJ PamPam</p>
+            </InkPhoto>
+            <Reveal delay={0.1}>
+              <Kicker id="about">About DJ PamPam</Kicker>
               <h2 id="about-title">
                 Behind
                 <br /> the decks<span>.</span>
               </h2>
               <p>
-                DJ PamPam is a Lagos-based DJ and the artist behind Everybody Loves
-                PamPam. This is where he shares what he’s playing, where he’s playing
-                next, and what went down in the booth.
+                DJ PamPam is a <Marker>Lagos-based DJ</Marker> and the artist behind
+                Everybody Loves PamPam. This is where he shares{" "}
+                <Marker>what he’s playing</Marker>, where he’s playing next, and what
+                went down in the booth.
               </p>
               <Link className="button button-outline" href="/recap">
                 See him at the decks
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="section booking" id="booking" aria-labelledby="booking-title">
           <div className="wrap booking-layout">
-            <div className="booking-copy">
-              <p className="eyebrow section-kicker">Booking inquiries</p>
+            <Reveal className="booking-copy">
+              <Kicker id="booking">Booking inquiries</Kicker>
               <h2 id="booking-title">
                 Book
                 <br /> PamPam<span>.</span>
@@ -184,36 +214,33 @@ export default function Home() {
                 Planning a club night, festival, private party, or brand event? Tell
                 PamPam what you have in mind.
               </p>
-              <Link className="button button-outline press-link" href="/press">
+              <Link
+                className="button button-outline press-link"
+                href="/press"
+              >
                 Press kit
               </Link>
-            </div>
+            </Reveal>
             <BookingForm />
           </div>
         </section>
 
         <section className="section newsletter" id="newsletter" aria-labelledby="newsletter-title">
           <div className="wrap newsletter-layout">
-            <div>
-              <p className="eyebrow">PamPam’s mailing list</p>
-              <h2 id="newsletter-title">First in line.</h2>
+            <Reveal>
+              <Kicker id="newsletter">PamPam’s mailing list</Kicker>
+              <h2 id="newsletter-title">
+                Get on the
+                <br /> guestlist<span>.</span>
+              </h2>
               <p>Get early word on the next show and when tickets drop.</p>
-            </div>
+            </Reveal>
             <SignupForm />
           </div>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Brand href="#" />
-          <p>
-            DJ PamPam <span className="disc-mark" aria-hidden="true"></span> Lagos,
-            Nigeria
-          </p>
-          <a href="https://www.tiktok.com/@everybodylovespampam">TikTok</a>
-        </div>
-      </footer>
-    </>
+      <SiteFooter home />
+    </PageTransition>
   );
 }

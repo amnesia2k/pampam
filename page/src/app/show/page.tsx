@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BackButton } from "@/components/back-button";
 import { Brand } from "@/components/brand";
+import { PageTransition } from "@/components/page-transition";
+import { SiteFooter } from "@/components/site-footer";
 import { TicketCheckout } from "@/components/ticket-checkout";
 import { pampamLive } from "@/lib/images";
+import { Reveal } from "@/motion/reveal";
 
 export const metadata: Metadata = {
   title: "PamPam Live | DJ PamPam",
@@ -12,10 +16,13 @@ export const metadata: Metadata = {
 
 export default function ShowPage() {
   return (
-    <>
+    <PageTransition path="/show">
       <header className="header">
         <div className="wrap detail-nav">
-          <Brand />
+          <div className="detail-nav-start">
+            <BackButton />
+            <Brand />
+          </div>
           <nav aria-label="Main navigation">
             <Link href="/#shows">Shows</Link>
             <Link href="/#booking">Book PamPam</Link>
@@ -25,7 +32,7 @@ export default function ShowPage() {
       <main id="main">
         <section className="section detail-show" aria-labelledby="show-title">
           <div className="wrap detail-grid">
-            <div className="detail-copy">
+            <Reveal className="detail-copy">
               <p className="eyebrow section-kicker">
                 <span className="disc-mark" aria-hidden="true"></span> Sample event
               </p>
@@ -50,8 +57,8 @@ export default function ShowPage() {
                   See a recap
                 </Link>
               </div>
-            </div>
-            <figure className="show-poster">
+            </Reveal>
+            <Reveal as="figure" className="show-poster" variant="stamp" delay={0.15}>
               <Image
                 src={pampamLive}
                 alt="DJ PamPam behind the decks"
@@ -63,19 +70,11 @@ export default function ShowPage() {
                 Everybody
                 <br /> Loves PamPam<span>.</span>
               </figcaption>
-            </figure>
+            </Reveal>
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Brand />
-          <p>
-            DJ PamPam <span className="disc-mark" aria-hidden="true"></span> Lagos,
-            Nigeria
-          </p>
-        </div>
-      </footer>
-    </>
+      <SiteFooter />
+    </PageTransition>
   );
 }

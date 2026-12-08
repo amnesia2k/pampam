@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BackButton } from "@/components/back-button";
 import { Brand } from "@/components/brand";
+import { PageTransition } from "@/components/page-transition";
+import { SiteFooter } from "@/components/site-footer";
 import { logo, pampamLive } from "@/lib/images";
+import { Reveal } from "@/motion/reveal";
 
 export const metadata: Metadata = {
   title: "Press Kit | DJ PamPam",
@@ -11,10 +15,13 @@ export const metadata: Metadata = {
 
 export default function PressPage() {
   return (
-    <>
+    <PageTransition path="/press">
       <header className="header">
         <div className="wrap detail-nav">
-          <Brand />
+          <div className="detail-nav-start">
+            <BackButton />
+            <Brand />
+          </div>
           <nav aria-label="Main navigation">
             <Link href="/#shows">Shows</Link>
             <Link href="/#booking">Book PamPam</Link>
@@ -24,7 +31,7 @@ export default function PressPage() {
       <main id="main">
         <section className="section detail-show" aria-labelledby="press-title">
           <div className="wrap detail-grid">
-            <div className="detail-copy">
+            <Reveal className="detail-copy">
               <p className="eyebrow section-kicker">
                 <span className="disc-mark" aria-hidden="true"></span> For promoters &amp; media
               </p>
@@ -34,30 +41,30 @@ export default function PressPage() {
               </h1>
               <p>DJ PamPam is a Lagos-based DJ and the artist behind Everybody Loves PamPam.</p>
               <ul className="press-assets">
-                <li>
+                <Reveal as="li" variant="crate" delay={0.25}>
                   <span className="disc-mark" aria-hidden="true"></span>
                   <a href="/assets/pampam-bio.txt" download>
                     Short bio <small>TXT</small>
                   </a>
-                </li>
-                <li>
+                </Reveal>
+                <Reveal as="li" variant="crate" delay={0.33}>
                   <span className="disc-mark" aria-hidden="true"></span>
                   <a href="/assets/pampam-live.jpg" download>
                     Booth photo <small>JPG</small>
                   </a>
-                </li>
-                <li>
+                </Reveal>
+                <Reveal as="li" variant="crate" delay={0.41}>
                   <span className="disc-mark" aria-hidden="true"></span>
                   <a href="/assets/elp-no-bg.png" download>
                     Logo, transparent background <small>PNG</small>
                   </a>
-                </li>
-                <li>
+                </Reveal>
+                <Reveal as="li" variant="crate" delay={0.49}>
                   <span className="disc-mark" aria-hidden="true"></span>
                   <a href="/assets/elp-logo.png" download>
                     Logo, black background <small>PNG</small>
                   </a>
-                </li>
+                </Reveal>
               </ul>
               <p className="detail-note">A live clip is pending.</p>
               <div className="detail-actions">
@@ -72,8 +79,8 @@ export default function PressPage() {
                   Book PamPam
                 </Link>
               </div>
-            </div>
-            <figure className="press-board">
+            </Reveal>
+            <Reveal as="figure" className="press-board" variant="stamp" delay={0.15}>
               <Image
                 src={logo}
                 alt="Everybody Loves PamPam logo in white, black and red"
@@ -86,19 +93,11 @@ export default function PressPage() {
                 alt="DJ PamPam at a live set"
                 sizes="(max-width: 670px) 100vw, 475px"
               />
-            </figure>
+            </Reveal>
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <Brand />
-          <p>
-            DJ PamPam <span className="disc-mark" aria-hidden="true"></span> Lagos,
-            Nigeria
-          </p>
-        </div>
-      </footer>
-    </>
+      <SiteFooter />
+    </PageTransition>
   );
 }
